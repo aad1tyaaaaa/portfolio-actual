@@ -82,7 +82,10 @@ const navWithIntro=(e:React.MouseEvent,delay:number)=>{
   const end=()=>{v.classList.add('out');setTimeout(go,500)}
   v.onended=v.onclick=end;v.onerror=go
   v.onplaying=()=>v.classList.add('on')
-  addEventListener('keydown',ev=>{if(ev.key==='Escape')end()})
+  const esc=(ev:KeyboardEvent)=>{if(ev.key==='Escape')end()}
+  addEventListener('keydown',esc)
+  // Back restores this page from bfcache with the blacked-out overlay still on top; clear it
+  addEventListener('pageshow',()=>{v.remove();removeEventListener('keydown',esc)},{once:true})
   document.body.append(v)
   setTimeout(()=>v.play().catch(go),wait)
 }
