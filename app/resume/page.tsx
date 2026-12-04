@@ -2,26 +2,26 @@ import { ArrowUpRight, Download } from 'lucide-react'
 import BackButton from '@/components/BackButton'
 import MoltenMetal from '@/components/MoltenMetal'
 
-// Hotspots over /resume.webp, in % of the page. Rendered + read from resume.pdf with pdf.js (render at 1787px wide,
-// Link annotations -> %). ponytail: hand-curated from that dump; re-extract if the PDF layout changes.
-// Curation: icon + label rects merged into one hotspot; project rows grown ~0.7% down because the PDF's own rects sit
-// half a line above their text; stale annotations left over from an older layout (Negotiara / supply-chain over the
-// PROJECTS heading, stray TerraQ boxes on a Black Box line) dropped; phone + email added (the PDF doesn't link them).
+// Hotspots over /resume.webp, in % of the page. Rendered + read from resume.pdf with PyMuPDF (render at 1787px wide,
+// link annotations -> %). ponytail: hand-curated from that dump; re-extract if the PDF layout changes.
+// Curation: icon + label rects merged into one hotspot; project rows padded to ~1.9% tall for easier tapping;
+// stale annotations left over from older layouts (Negotiara / supply-chain over the PROJECTS heading, stray
+// Provenyx / TerraQ boxes) dropped; phone + email added and LinkedIn / GitHub widened over their icons.
 const links = [
-  { label: 'Call +91 77100 24884', href: 'tel:+917710024884', x: 4.1, y: 4.2, w: 15.5, h: 1.4 },
+  { label: 'Call +91 77100 24884', href: 'tel:+917710024884', x: 4.1, y: 4.2, w: 16.2, h: 1.4 },
   { label: 'Email aadityaaaaa.jaiswar@gmail.com', href: 'mailto:aadityaaaaa.jaiswar@gmail.com', x: 23.1, y: 4.2, w: 27.6, h: 1.4 },
-  { label: 'Portfolio', href: 'https://aadityaaaaa.vercel.app/', x: 55.35, y: 4.16, w: 21.43, h: 1.44 },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/aadityaaaaa', x: 12.9, y: 5.91, w: 35.76, h: 1.41 },
-  { label: 'GitHub', href: 'https://github.com/aad1tyaaaaa', x: 53.9, y: 5.91, w: 32.61, h: 1.41 },
-  { label: 'FeedingHands live', href: 'https://feeding-hands-olive.vercel.app/', x: 42.6, y: 61.36, w: 8.24, h: 2.05 },
-  { label: 'FeedingHands on GitHub', href: 'https://github.com/aad1tyaaaaa/FeedingHands', x: 54.02, y: 61.36, w: 9.69, h: 2.05 },
-  { label: 'Provenyx live', href: 'https://provenyx.vercel.app/', x: 44.19, y: 69.74, w: 8.04, h: 2.05 },
-  { label: 'Provenyx on GitHub', href: 'https://github.com/aad1tyaaaaa/Provenyx', x: 55.41, y: 69.74, w: 9.68, h: 2.05 },
-  { label: 'Provenyx VS Code extension', href: 'https://marketplace.visualstudio.com/items?itemName=OmkarPramodBandikatte.provenyx-security', x: 67.35, y: 69.5, w: 12.34, h: 2.25 },
-  { label: 'Black Box live', href: 'https://blackbox-five-alpha.vercel.app/?ws=nimbu', x: 30.82, y: 77.32, w: 8.24, h: 2.05 },
-  { label: 'Black Box on GitHub', href: 'https://github.com/aad1tyaaaaa/Blackbox', x: 42.24, y: 77.32, w: 9.68, h: 2.05 },
-  { label: 'TerraQ live', href: 'https://terra-q-seven.vercel.app/', x: 44.27, y: 85.12, w: 8.24, h: 2.05 },
-  { label: 'TerraQ on GitHub', href: 'https://github.com/aad1tyaaaaa/TerraQ', x: 55.69, y: 85.12, w: 9.69, h: 2.05 },
+  { label: 'Portfolio', href: 'https://aadityaaaaa.vercel.app/', x: 56.96, y: 4.22, w: 21.03, h: 1.34 },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/aadityaaaaa', x: 12.9, y: 5.97, w: 35.76, h: 1.43 },
+  { label: 'GitHub', href: 'https://github.com/aad1tyaaaaa', x: 53.9, y: 5.97, w: 32.61, h: 1.43 },
+  { label: 'FeedingHands live', href: 'https://feeding-hands-olive.vercel.app/', x: 42.6, y: 61.63, w: 8.24, h: 1.9 },
+  { label: 'FeedingHands on GitHub', href: 'https://github.com/aad1tyaaaaa/FeedingHands', x: 54.02, y: 61.63, w: 9.69, h: 1.9 },
+  { label: 'Provenyx live', href: 'https://provenyx.vercel.app/', x: 44.19, y: 70.09, w: 8.04, h: 1.9 },
+  { label: 'Provenyx on GitHub', href: 'https://github.com/aad1tyaaaaa/Provenyx', x: 55.41, y: 70.09, w: 9.68, h: 1.9 },
+  { label: 'Provenyx VS Code extension', href: 'https://marketplace.visualstudio.com/items?itemName=OmkarPramodBandikatte.provenyx-security', x: 67.35, y: 69.95, w: 12.34, h: 2.0 },
+  { label: 'Black Box live', href: 'https://blackbox-five-alpha.vercel.app/?ws=nimbu', x: 30.82, y: 77.74, w: 8.24, h: 1.9 },
+  { label: 'Black Box on GitHub', href: 'https://github.com/aad1tyaaaaa/Blackbox', x: 42.24, y: 77.74, w: 9.68, h: 1.9 },
+  { label: 'TerraQ live', href: 'https://terra-q-seven.vercel.app/', x: 44.27, y: 85.61, w: 8.24, h: 1.9 },
+  { label: 'TerraQ on GitHub', href: 'https://github.com/aad1tyaaaaa/TerraQ', x: 55.69, y: 85.61, w: 9.68, h: 1.9 },
 ]
 
 export default function Resume() {
@@ -52,7 +52,7 @@ export default function Resume() {
         <figure className="group relative mx-auto w-full max-w-3xl">
           <div className="absolute -inset-px rounded-2xl bg-gradient-to-br from-[#e28bed]/60 via-white/10 to-[#7621b0]/60" aria-hidden="true" />
           <div className="relative overflow-hidden rounded-2xl bg-white shadow-[0_40px_120px_-20px_#7621b080]">
-            <img src="/resume.webp" alt="Aaditya Jaiswar's resume" width={1787} height={2527} className="block h-auto w-full" />
+            <img src="/resume.webp" alt="Aaditya Jaiswar's resume" width={1787} height={2528} className="block h-auto w-full" />
             {links.map(l => (
               <a key={l.label} href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer" aria-label={l.label} title={l.label}
                 style={{ left: `${l.x}%`, top: `${l.y}%`, width: `${l.w}%`, height: `${l.h}%` }}
